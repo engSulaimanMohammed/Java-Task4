@@ -51,7 +51,7 @@ public class LibraryBookManagementSystemUsingArrayList {
 
         // Display Library Books
         IO.println("*****   all books with their details   *****");
-        System.out.println("Library Books:");
+        IO.println("Library Books:");
         for (int i = 0; i < bookTitles.size(); i++) {
             System.out.println("Book " + i + ":");
             System.out.println("Title: " + bookTitles.get(i));
