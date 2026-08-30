@@ -447,6 +447,39 @@ public class BankTransactionManagementSystem {
         }
 
 
+        // Remove an account by index.
+        IO.print("Enter Account Index to Remove: ");
+        int removeIndex = input.nextInt();
+
+
+        // Validate the account index.
+        if (removeIndex < 0 || removeIndex >= accountNumbers.size()) {
+            IO.println("Invalid account index.");
+        } else {
+
+            // Remove related account information from all ArrayLists.
+            accountNumbers.remove(removeIndex);
+            customerNames.remove(removeIndex);
+            balances.remove(removeIndex);
+            accountTypes.remove(removeIndex);
+            accountStatus.remove(removeIndex);
+
+            IO.println("Account removed successfully.");
+
+
+            // Display updated account list.
+            for (int i = 0; i < accountNumbers.size(); i++) {
+                IO.println("Account Index: " + i);
+                IO.println("Account Number: " + accountNumbers.get(i));
+                IO.println("Customer: " + customerNames.get(i));
+                IO.println("Type: " + accountTypes.get(i));
+                IO.println("Balance: " + balances.get(i));
+                IO.println("Status: " + accountStatus.get(i));
+                IO.println("----------------------------");
+            }
+        }
+
+
 
 
 
