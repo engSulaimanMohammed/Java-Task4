@@ -1,0 +1,96 @@
+import java.util.ArrayList;
+
+public class BankTransactionManagementSystem {
+    public static void main(String[] args) {
+
+        // Create ArrayLists to store account information.
+        ArrayList<Integer> accountNumbers = new ArrayList<>();
+        ArrayList<String> customerNames = new ArrayList<>();
+        ArrayList<Double> balances = new ArrayList<>();
+        ArrayList<String> accountTypes = new ArrayList<>();
+        ArrayList<String> accountStatus = new ArrayList<>();
+
+
+        // Add information for account 1.
+        accountNumbers.add(10001);
+        customerNames.add("Ali");
+        balances.add(2500.0);
+        accountTypes.add("Savings");
+        accountStatus.add("Active");
+
+
+        // Add information for account 2.
+        accountNumbers.add(10002);
+        customerNames.add("Ahmed");
+        balances.add(4200.0);
+        accountTypes.add("Current");
+        accountStatus.add("Active");
+
+
+        // Add information for account 3.
+        accountNumbers.add(10003);
+        customerNames.add("Sara");
+        balances.add(1800.0);
+        accountTypes.add("Savings");
+        accountStatus.add("Suspended");
+
+
+        // Add information for account 4.
+        accountNumbers.add(10004);
+        customerNames.add("Mohammed");
+        balances.add(6500.0);
+        accountTypes.add("Current");
+        accountStatus.add("Active");
+
+
+        // Add information for account 5.
+        accountNumbers.add(10005);
+        customerNames.add("Fatma");
+        balances.add(3200.0);
+        accountTypes.add("Savings");
+        accountStatus.add("Active");
+
+
+        // Add information for account 6.
+        accountNumbers.add(10006);
+        customerNames.add("Said");
+        balances.add(900.0);
+        accountTypes.add("Current");
+        accountStatus.add("Closed");
+
+
+        // Add information for account 7.
+        accountNumbers.add(10007);
+        customerNames.add("Khalid");
+        balances.add(7100.0);
+        accountTypes.add("Savings");
+        accountStatus.add("Active");
+
+
+        // Add information for account 8.
+        accountNumbers.add(10008);
+        customerNames.add("Aisha");
+        balances.add(2800.0);
+        accountTypes.add("Current");
+        accountStatus.add("Active");
+
+
+        // Add information for account 9.
+        accountNumbers.add(10009);
+        customerNames.add("Salim");
+        balances.add(5100.0);
+        accountTypes.add("Savings");
+        accountStatus.add("Suspended");
+
+
+        // Add information for account 10.
+        accountNumbers.add(10010);
+        customerNames.add("Maryam");
+        balances.add(3900.0);
+        accountTypes.add("Current");
+        accountStatus.add("Active");
+
+
+
+    }
+}
