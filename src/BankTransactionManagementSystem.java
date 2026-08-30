@@ -185,6 +185,48 @@ public class BankTransactionManagementSystem {
         }
 
 
+        // Withdraw money from an existing account.
+        IO.print("Enter Account Number: ");
+        int withdrawAccountNumber = input.nextInt();
+        int withdrawIndex = -1;
+
+
+        // Search for the account number.
+        for (int i = 0; i < accountNumbers.size(); i++) {
+
+            if (accountNumbers.get(i) == withdrawAccountNumber) {
+                withdrawIndex = i;
+                break;
+            }
+        }
+
+
+        // Check if the account exists.
+        if (withdrawIndex == -1) {
+            IO.println("Account not found.");
+        } else {
+            IO.print("Enter Withdrawal Amount: ");
+            double withdrawalAmount = input.nextDouble();
+
+
+            // Validate withdrawal amount.
+            if (withdrawalAmount <= 0) {
+                IO.println("Withdrawal amount must be greater than zero.");
+            } else if (withdrawalAmount > balances.get(withdrawIndex)) {
+                IO.println("Insufficient balance.");
+            } else {
+
+                // Subtract withdrawal amount from the current balance.
+                double remainingBalance =
+                        balances.get(withdrawIndex) - withdrawalAmount;
+                balances.set(withdrawIndex, remainingBalance);
+
+                IO.println("Withdrawal successful.");
+                IO.println("Remaining Balance: " + remainingBalance);
+            }
+        }
+
+
 
 
 
