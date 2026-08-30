@@ -570,6 +570,57 @@ public class BankTransactionManagementSystem {
         }
 
 
+        // Sort accounts by customer name alphabetically.
+        for (int i = 0; i < customerNames.size() - 1; i++) {
+            for (int j = i + 1; j < customerNames.size(); j++) {
+                if (customerNames.get(i).compareToIgnoreCase(customerNames.get(j)) > 0) {
+
+                    // Swap account numbers.
+                    int tempAccountNumber = accountNumbers.get(i);
+                    accountNumbers.set(i, accountNumbers.get(j));
+                    accountNumbers.set(j, tempAccountNumber);
+
+                    // Swap customer names.
+                    String tempCustomerName = customerNames.get(i);
+                    customerNames.set(i, customerNames.get(j));
+                    customerNames.set(j, tempCustomerName);
+
+                    // Swap balances.
+                    double tempBalance = balances.get(i);
+                    balances.set(i, balances.get(j));
+                    balances.set(j, tempBalance);
+
+                    // Swap account types.
+                    String tempAccountType = accountTypes.get(i);
+                    accountTypes.set(i, accountTypes.get(j));
+                    accountTypes.set(j, tempAccountType);
+
+                    // Swap account status.
+                    String tempAccountStatus = accountStatus.get(i);
+                    accountStatus.set(i, accountStatus.get(j));
+                    accountStatus.set(j, tempAccountStatus);
+                }
+            }
+        }
+
+
+        // Display accounts sorted alphabetically by customer name.
+        for (int i = 0; i < accountNumbers.size(); i++) {
+
+            IO.println("Account Number: " + accountNumbers.get(i));
+            IO.println("Customer: " + customerNames.get(i));
+            IO.println("Type: " + accountTypes.get(i));
+            IO.println("Balance: " + balances.get(i));
+            IO.println("Status: " + accountStatus.get(i));
+            IO.println("----------------------------");
+        }
+
+
+
+
+
+
+
 
 
 
