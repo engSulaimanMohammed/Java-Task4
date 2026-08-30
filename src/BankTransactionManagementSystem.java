@@ -1,5 +1,5 @@
 import java.util.ArrayList;
-
+import java.util.Scanner;
 public class BankTransactionManagementSystem {
     public static void main(String[] args) {
 
@@ -102,6 +102,48 @@ public class BankTransactionManagementSystem {
             IO.println("Balance: " + balances.get(i));
             IO.println("Status: " + accountStatus.get(i));
             IO.println("----------------------------");
+        }
+
+
+        // Create Scanner to read user input.
+        Scanner input = new Scanner(System.in);
+
+        // Create a new customer account.
+        IO.print("Enter Customer Name: ");
+        String newCustomerName = input.nextLine();
+
+        IO.print("Enter Initial Balance: ");
+        double initialBalance = input.nextDouble();
+        input.nextLine();
+
+
+        // Validate the initial balance.
+        if (initialBalance < 0) {
+            IO.println("Initial balance cannot be negative.");
+        } else {
+            IO.print("Enter Account Type (Savings / Current): ");
+            String newAccountType = input.nextLine();
+
+
+            // Validate the account type.
+            if (!newAccountType.equalsIgnoreCase("Savings")
+                    && !newAccountType.equalsIgnoreCase("Current")) {
+                IO.println("Invalid account type.");
+            } else {
+                // Generate a unique account number automatically.
+                int newAccountNumber = 10001 + accountNumbers.size();
+
+                // Add the new account information to all ArrayLists.
+                accountNumbers.add(newAccountNumber);
+                customerNames.add(newCustomerName);
+                balances.add(initialBalance);
+                accountTypes.add(newAccountType);
+                accountStatus.add("Active");
+
+                // Display account creation result.
+                IO.println("Account created successfully.");
+                IO.println("Account Number: " + newAccountNumber);
+            }
         }
 
 
