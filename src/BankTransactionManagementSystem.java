@@ -92,5 +92,22 @@ public class BankTransactionManagementSystem {
 
 
 
+        // Display all customer account information.
+        for (int i = 0; i < accountNumbers.size(); i++) {
+
+            IO.println("Account Index: " + i);
+            IO.println("Account Number: " + accountNumbers.get(i));
+            IO.println("Customer: " + customerNames.get(i));
+            IO.println("Type: " + accountTypes.get(i));
+            IO.println("Balance: " + balances.get(i));
+            IO.println("Status: " + accountStatus.get(i));
+            IO.println("----------------------------");
+        }
+
+
+
+
+
+
     }
 }
