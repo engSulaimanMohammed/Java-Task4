@@ -283,6 +283,79 @@ public class BankTransactionManagementSystem {
 
 
 
+        // Search for an account by account number or customer name.
+        IO.println("Search Options:");
+        IO.println("1. Search by Account Number");
+        IO.println("2. Search by Customer Name");
+        IO.print("Enter your choice: ");
+
+        int searchChoice = input.nextInt();
+        input.nextLine();
+
+
+        // Search by account number.
+        if (searchChoice == 1) {
+
+            IO.print("Enter Account Number: ");
+            int searchAccountNumber = input.nextInt();
+            int searchIndex = -1;
+
+
+            // Search for the account.
+            for (int i = 0; i < accountNumbers.size(); i++) {
+                if (accountNumbers.get(i) == searchAccountNumber) {
+                    searchIndex = i;
+                    break;
+                }
+            }
+
+
+            // Display account information.
+            if (searchIndex == -1) {
+                IO.println("Account not found.");
+            } else {
+                IO.println("Account Number: " + accountNumbers.get(searchIndex));
+                IO.println("Customer: " + customerNames.get(searchIndex));
+                IO.println("Type: " + accountTypes.get(searchIndex));
+                IO.println("Balance: " + balances.get(searchIndex));
+                IO.println("Status: " + accountStatus.get(searchIndex));
+            }
+
+
+            // Search by customer name.
+            } else if (searchChoice == 2) {
+
+            IO.print("Enter Customer Name: ");
+            String searchCustomerName = input.nextLine();
+
+            int searchIndex = -1;
+
+
+            // Search for the customer name.
+            for (int i = 0; i < customerNames.size(); i++) {
+                if (customerNames.get(i).equalsIgnoreCase(searchCustomerName)) {
+                    searchIndex = i;
+                    break;
+                }
+            }
+
+
+            // Display account information.
+            if (searchIndex == -1) {
+                IO.println("Account not found.");
+            } else {
+                IO.println("Account Number: " + accountNumbers.get(searchIndex));
+                IO.println("Customer: " + customerNames.get(searchIndex));
+                IO.println("Type: " + accountTypes.get(searchIndex));
+                IO.println("Balance: " + balances.get(searchIndex));
+                IO.println("Status: " + accountStatus.get(searchIndex));
+            }
+        } else {
+            IO.println("Invalid search option.");
+        }
+
+
+
 
 
 
