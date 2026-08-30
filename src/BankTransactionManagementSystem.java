@@ -356,6 +356,38 @@ public class BankTransactionManagementSystem {
 
 
 
+        // Generate banking statistics report.
+        int totalAccounts = accountNumbers.size();
+        double totalBalance = 0;
+        double highestBalance = balances.get(0);
+        double lowestBalance = balances.get(0);
+
+
+        // Calculate total, highest, and lowest balance.
+        for (int i = 0; i < balances.size(); i++) {
+            totalBalance += balances.get(i);
+            if (balances.get(i) > highestBalance) {
+                highestBalance = balances.get(i);
+            }
+            if (balances.get(i) < lowestBalance) {
+                lowestBalance = balances.get(i);
+            }
+        }
+
+
+        // Calculate average balance using type casting.
+        double averageBalance = totalBalance / (double) totalAccounts;
+
+
+        // Display banking statistics.
+        IO.println("Total Accounts: " + totalAccounts);
+        IO.println("Total Balance: " + totalBalance);
+        IO.println("Average Balance: " + averageBalance);
+        IO.println("Highest Balance: " + highestBalance);
+        IO.println("Lowest Balance: " + lowestBalance);
+
+
+
 
 
 
