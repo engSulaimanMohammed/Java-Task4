@@ -388,6 +388,31 @@ public class BankTransactionManagementSystem {
 
 
 
+        // Analyze account status.
+        int activeAccounts = 0;
+        int suspendedAccounts = 0;
+        int closedAccounts = 0;
+
+
+        // Count accounts based on their status.
+        for (int i = 0; i < accountStatus.size(); i++) {
+            if (accountStatus.get(i).equalsIgnoreCase("Active")) {
+                activeAccounts++;
+            } else if (accountStatus.get(i).equalsIgnoreCase("Suspended")) {
+                suspendedAccounts++;
+            } else if (accountStatus.get(i).equalsIgnoreCase("Closed")) {
+                closedAccounts++;
+            }
+        }
+
+
+        // Display account status analysis.
+        IO.println("Active Accounts: " + activeAccounts);
+        IO.println("Suspended Accounts: " + suspendedAccounts);
+        IO.println("Closed Accounts: " + closedAccounts);
+
+
+
 
 
 
