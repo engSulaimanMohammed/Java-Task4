@@ -412,6 +412,41 @@ public class BankTransactionManagementSystem {
         IO.println("Closed Accounts: " + closedAccounts);
 
 
+        // Update customer account information.
+        IO.print("Enter Account Index: ");
+        int updateIndex = input.nextInt();
+        input.nextLine();
+
+
+        // Validate the account index.
+        if (updateIndex < 0 || updateIndex >= accountNumbers.size()) {
+            IO.println("Invalid account index.");
+        } else {
+            IO.print("Enter New Customer Name: ");
+            String updatedCustomerName = input.nextLine();
+            IO.print("Enter New Account Type: ");
+            String updatedAccountType = input.nextLine();
+            IO.print("Enter New Account Status: ");
+            String updatedAccountStatus = input.nextLine();
+
+
+            // Update account information.
+            customerNames.set(updateIndex, updatedCustomerName);
+            accountTypes.set(updateIndex, updatedAccountType);
+            accountStatus.set(updateIndex, updatedAccountStatus);
+
+
+            // Display updated account information.
+            IO.println("Account updated successfully.");
+            IO.println("Account Index: " + updateIndex);
+            IO.println("Account Number: " + accountNumbers.get(updateIndex));
+            IO.println("Customer: " + customerNames.get(updateIndex));
+            IO.println("Type: " + accountTypes.get(updateIndex));
+            IO.println("Balance: " + balances.get(updateIndex));
+            IO.println("Status: " + accountStatus.get(updateIndex));
+        }
+
+
 
 
 
