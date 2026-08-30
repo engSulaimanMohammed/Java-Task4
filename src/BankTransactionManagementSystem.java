@@ -148,6 +148,44 @@ public class BankTransactionManagementSystem {
 
 
 
+        // Deposit money into an existing account.
+        IO.print("Enter Account Number: ");
+        int depositAccountNumber = input.nextInt();
+        int depositIndex = -1;
+
+
+        // Search for the account number.
+        for (int i = 0; i < accountNumbers.size(); i++) {
+            if (accountNumbers.get(i) == depositAccountNumber) {
+                depositIndex = i;
+                break;
+            }
+        }
+
+
+        // Check if the account exists.
+        if (depositIndex == -1) {
+            IO.println("Account not found.");
+        } else {
+            IO.print("Enter Deposit Amount: ");
+            double depositAmount = input.nextDouble();
+
+
+            // Validate deposit amount.
+            if (depositAmount <= 0) {
+                IO.println("Deposit amount must be greater than zero.");
+            } else {
+
+                // Add deposit amount to the current balance.
+                double newBalance = balances.get(depositIndex) + depositAmount;
+                balances.set(depositIndex, newBalance);
+                IO.println("Deposit completed.");
+                IO.println("New Balance: " + newBalance);
+            }
+        }
+
+
+
 
 
 
