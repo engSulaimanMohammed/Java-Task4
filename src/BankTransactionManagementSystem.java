@@ -227,6 +227,61 @@ public class BankTransactionManagementSystem {
         }
 
 
+        // Transfer money between two accounts.
+        IO.print("Enter Sender Account Number: ");
+        int senderAccountNumber = input.nextInt();
+
+        IO.print("Enter Receiver Account Number: ");
+        int receiverAccountNumber = input.nextInt();
+        int senderIndex = -1;
+        int receiverIndex = -1;
+
+
+        // Search for sender and receiver accounts.
+        for (int i = 0; i < accountNumbers.size(); i++) {
+            if (accountNumbers.get(i) == senderAccountNumber) {
+                senderIndex = i;
+            }
+            if (accountNumbers.get(i) == receiverAccountNumber) {
+                receiverIndex = i;
+            }
+        }
+
+
+        // Check if both accounts exist.
+        if (senderIndex == -1 || receiverIndex == -1) {
+            IO.println("Sender or receiver account not found.");
+        } else {
+            IO.print("Enter Transfer Amount: ");
+            double transferAmount = input.nextDouble();
+
+
+            // Validate transfer amount.
+            if (transferAmount <= 0) {
+                IO.println("Transfer amount must be greater than zero.");
+            } else if (transferAmount > balances.get(senderIndex)) {
+                IO.println("Sender does not have enough balance.");
+            } else {
+
+                // Subtract money from sender balance.
+                double senderNewBalance =
+                        balances.get(senderIndex) - transferAmount;
+
+                // Add money to receiver balance.
+                double receiverNewBalance =
+                        balances.get(receiverIndex) + transferAmount;
+
+                // Update both balances in the ArrayList.
+                balances.set(senderIndex, senderNewBalance);
+                balances.set(receiverIndex, receiverNewBalance);
+
+                IO.println("Transfer completed successfully.");
+                IO.println("Sender New Balance: " + senderNewBalance);
+                IO.println("Receiver New Balance: " + receiverNewBalance);
+            }
+        }
+
+
 
 
 
